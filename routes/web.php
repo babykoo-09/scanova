@@ -6,17 +6,13 @@ use App\Http\Controllers\AIController;
 
 /*
 |--------------------------------------------------------------------------
-| Halaman Awal
+| Halaman Welcome
 |--------------------------------------------------------------------------
 */
 
 Route::get('/', function () {
 
-    if (auth()->check()) {
-        return redirect('/dashboard');
-    }
-
-    return redirect('/login');
+    return view('welcome');
 
 });
 
@@ -44,10 +40,9 @@ Route::middleware(['auth'])->group(function () {
         [ExpenseController::class, 'statistics'])
         ->name('statistics');
 
-        Route::get(
-    '/tips',
-    [AIController::class,'tips']
-);
+    Route::get('/tips',
+        [AIController::class, 'tips'])
+        ->name('tips');
 
     Route::delete('/delete/{id}',
         [ExpenseController::class, 'destroy'])
